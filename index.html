@@ -85,7 +85,7 @@ footer{text-align:center;font-size:14px;padding:0 16px 30px;color:#5c6a64}
 
 <script>
 // Admission details are sent to this email
-const EMAIL = "__EMAIL__";        // set in app.py
+const ACCESS_KEY = "__ACCESS_KEY__";  // set in app.py
 const WHATSAPP = "__WHATSAPP__";  // set in app.py
 
 const form = document.getElementById("form");
@@ -133,10 +133,10 @@ form.addEventListener("submit", async e => {
   sendBtn.disabled = true;
   statusBox.textContent = "Submitting...";
   try {
-    const res = await fetch("https://formsubmit.co/ajax/" + EMAIL, {
+    const res = await fetch("https://api.web3forms.com/submit", {
       method: "POST",
       headers: {"Content-Type": "application/json", "Accept": "application/json"},
-      body: JSON.stringify({...data, _subject: "New Admission: " + data["Student Name"], _template: "table"})
+      body: JSON.stringify({...data, access_key: ACCESS_KEY, subject: "New Admission: " + data["Student Name"]})
     });
     const out = await res.json();
     if (!res.ok || String(out.success) !== "true") throw new Error(out.message);
